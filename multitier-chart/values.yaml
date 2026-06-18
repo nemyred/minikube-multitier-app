@@ -1,0 +1,50 @@
+backend:
+  replicaCount: 2
+
+  image:
+    repository: multitier-backend
+    tag: v1
+    pullPolicy: Never
+
+  service:
+    type: ClusterIP
+    port: 5000
+    targetPort: 5000
+
+  containerPort: 5000
+
+  probes:
+    enabled: true
+
+    readiness:
+      path: /health
+      initialDelaySeconds: 5
+      periodSeconds: 5
+
+    liveness:
+      path: /health
+      initialDelaySeconds: 10
+      periodSeconds: 10
+
+frontend:
+  replicaCount: 2
+
+  image:
+    repository: multitier-frontend
+    tag: v1
+    pullPolicy: Never
+
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 80
+
+  containerPort: 80
+
+ingress:
+  enabled: true
+  className: nginx
+
+  paths:
+    frontend: /
+    backend: /api

@@ -1,0 +1,3 @@
+rendered-manifests.yaml
+*.tgz
+.DS_Store

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kubernetes Multi-Tier App</title>
+</head>
+<body>
+  <h1>Kubernetes Multi-Tier Application</h1>
+  <p>This frontend is running in an Nginx container on Minikube.</p>
+
+  <button onclick="loadBackend()">Call Backend API</button>
+
+  <pre id="result">Click the button to contact the backend.</pre>
+
+  <script>
+    async function loadBackend() {
+      const result = document.getElementById("result");
+
+      try {
+        const response = await fetch("/api");
+        const data = await response.json();
+        result.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        result.textContent = `Request failed: ${error.message}`;
+      }
+    }
+  </script>
+</body>
+</html>
